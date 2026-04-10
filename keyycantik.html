@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Portrait of Grace</title>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --p-light: #FFF0F8;    
+      --p-mid: #F8C4E0;     
+      --p-warm: #E89AC8;      
+      --p-deep: #D46A9F;     
+      --p-dark: #9C2E6A;      
+      --gold: #E8B47A;        
+      --cream: #FFFBFC;       
+      --text-dark: #2C0F1F;   
+      --text-muted: #A36A85;  
+    }
+
+    body { 
+      font-family: 'Jost', sans-serif; 
+      background: var(--p-light); 
+      color: var(--text-dark); 
+      overflow-x: hidden; 
+      -webkit-font-smoothing: antialiased; 
+    }
+
+    /* --- Tombol Musik Melayang --- */
+    #music-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      background: var(--p-dark);
+      color: white;
+      border: 1px solid var(--gold);
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 25px rgba(156, 46, 106, 0.25);
+      transition: all 0.4s ease;
+    }
+    #music-btn:hover { 
+      transform: translateY(-4px) scale(1.05); 
+      background: var(--p-deep); 
+      box-shadow: 0 15px 30px rgba(156, 46, 106, 0.3);
+    }
+
+    nav { 
+      padding: 22px 8%; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      border-bottom: 1px solid var(--p-mid); 
+      background: var(--cream); 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+    }
+    .nav-year { 
+      font-size: 0.6rem; 
+      letter-spacing: 5px; 
+      color: var(--text-muted); 
+      text-transform: uppercase; 
+    }
+
+    .hero { 
+      min-height: 85vh; 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      align-items: center; 
+      padding: 0 8%; 
+      gap: 60px; 
+    }
+    .hero-eyebrow { 
+      display: flex; 
+      align-items: center; 
+      gap: 14px; 
+      margin-bottom: 24px; 
+    }
+    .hero-eyebrow span { 
+      font-size: 0.6rem; 
+      letter-spacing: 5px; 
+      color: var(--gold); 
+      text-transform: uppercase; 
+    }
+    .hero h1 { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: clamp(2.5rem, 6vw, 4rem); 
+      font-weight: 300; 
+      line-height: 1.1; 
+      margin-bottom: 24px; 
+      color: var(--p-dark); 
+    }
+    .hero h1 em { 
+      font-style: italic; 
+      color: var(--p-deep); 
+    }
+
+    .main-img-wrap { 
+      width: 90%; 
+      height: 80vh; 
+      max-height: 600px; 
+      border-radius: 8px; 
+      overflow: hidden; 
+      background: var(--p-light); 
+      cursor: pointer; 
+      position: relative; 
+      box-shadow: 0 25px 60px rgba(156, 46, 106, 0.15); 
+      transition: transform 0.4s ease;
+    }
+    .main-img-wrap:hover {
+      transform: scale(1.02);
+    }
+    .main-img-wrap img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.9s ease; 
+    }
+    .main-img-wrap:hover img {
+      transform: scale(1.08);
+    }
+
+    .thin-divider { 
+      display: flex; 
+      align-items: center; 
+      gap: 20px; 
+      padding: 0 8%; 
+      margin: 60px 0; 
+    }
+    .thin-divider .line { 
+      flex: 1; 
+      height: 1px; 
+      background: linear-gradient(to right, transparent, var(--p-mid), transparent); 
+    }
+    .thin-divider .dot { 
+      width: 6px; 
+      height: 6px; 
+      border-radius: 50%; 
+      background: var(--gold); 
+      box-shadow: 0 0 8px rgba(232, 180, 122, 0.5);
+    }
+
+    .narrative-section { 
+      padding: 80px 8%; 
+      display: grid; 
+      grid-template-columns: 180px 1fr; 
+      gap: 60px; 
+    }
+    .sidebar-label { 
+      font-size: 0.6rem; 
+      letter-spacing: 5px; 
+      text-transform: uppercase; 
+      color: var(--gold); 
+    }
+    .sidebar-num { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: 5rem; 
+      color: var(--p-mid); 
+      font-weight: 300; 
+      line-height: 1; 
+      opacity: 0.85;
+    }
+    .narrative-content { 
+      font-size: 1.1rem; 
+      color: var(--text-dark); 
+      line-height: 2.1; 
+      font-weight: 300; 
+      max-width: 750px; 
+      text-align: justify; 
+    }
+
+    .name-editor { 
+      background: var(--cream); 
+      padding: 60px 8% 20px 8%; 
+      text-align: center; 
+      border-top: 1px solid var(--p-mid); 
+    }
+    .edit-label { 
+      font-size: 0.7rem; 
+      letter-spacing: 3px; 
+      color: var(--gold); 
+      text-transform: uppercase; 
+      margin-bottom: 15px; 
+      display: block; 
+    }
+    .creative-input { 
+      font-family: 'Jost', sans-serif; 
+      background: transparent; 
+      border: none; 
+      border-bottom: 2px solid var(--p-mid); 
+      padding: 10px 0; 
+      color: var(--p-dark); 
+      font-size: 1.25rem; 
+      text-align: center; 
+      transition: 0.4s; 
+      width: 320px; 
+      max-width: 100%; 
+    }
+    .creative-input:focus { 
+      outline: none; 
+      border-bottom-color: var(--p-deep); 
+      color: var(--p-deep);
+    }
+
+    .gallery-section { 
+      padding: 40px 8% 100px 8%; 
+      background: var(--cream); 
+    }
+    
+    .dynamic-name-display { 
+      text-align: center; 
+      margin-bottom: 60px; 
+    }
+    #gallery-title { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: clamp(3.5rem, 12vw, 8rem); 
+      font-weight: 300; 
+      color: var(--p-dark); 
+      line-height: 0.9; 
+      margin-bottom: 20px; 
+      transition: 0.5s ease; 
+    }
+    .sub-title { 
+      font-size: 0.7rem; 
+      letter-spacing: 10px; 
+      color: var(--gold); 
+      text-transform: uppercase; 
+      opacity: 0.85; 
+    }
+
+    .gallery-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 18px; 
+      max-width: 1000px; 
+      margin: 0 auto; 
+    }
+    .g-item { 
+      position: relative; 
+      border-radius: 8px; 
+      overflow: hidden; 
+      background: white; 
+      cursor: pointer; 
+      aspect-ratio: 1 / 1; 
+      box-shadow: 0 10px 25px rgba(156, 46, 106, 0.1);
+      transition: all 0.4s ease;
+    }
+    .g-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(156, 46, 106, 0.18);
+    }
+    .g-item img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.7s ease; 
+      filter: saturate(0.95) brightness(0.98);
+    }
+    .g-item:hover img { 
+      transform: scale(1.08); 
+      filter: saturate(1.15) brightness(1.05);
+    }
+
+    .photo-upload-overlay { 
+      position: absolute; 
+      inset: 0; 
+      background: rgba(156, 46, 106, 0.65); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      opacity: 0; 
+      transition: opacity 0.4s ease; 
+      color: white; 
+      font-size: 0.55rem; 
+      letter-spacing: 2px; 
+      text-transform: uppercase; 
+      font-weight: 400;
+    }
+    .g-item:hover .photo-upload-overlay { 
+      opacity: 1; 
+    }
+
+    .notes-section { 
+      padding: 100px 8%; 
+    }
+    .notes-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 40px; 
+      margin-top: 60px; 
+    }
+    .note-item { 
+      border-left: 3px solid var(--p-warm); 
+      padding-left: 30px; 
+    }
+    .note-num { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: 0.7rem; 
+      letter-spacing: 3px; 
+      color: var(--gold); 
+      margin-bottom: 16px; 
+      display: block; 
+    }
+    .note-title { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: 1.3rem; 
+      color: var(--p-dark); 
+      margin-bottom: 12px; 
+      font-weight: 400; 
+    }
+    .note-body { 
+      font-size: 0.88rem; 
+      color: var(--text-muted); 
+      line-height: 2; 
+      font-weight: 300; 
+    }
+
+    footer { 
+      background: var(--p-dark); 
+      padding: 80px 8%; 
+      text-align: center; 
+      color: var(--p-light); 
+      border-top: 2px solid var(--gold); 
+    }
+    .footer-name { 
+      font-family: 'Cormorant Garamond', serif; 
+      font-size: 2.6rem; 
+      color: var(--gold); 
+      font-style: italic; 
+      font-weight: 300; 
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .narrative-section { grid-template-columns: 1fr; gap: 30px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .notes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="background-music" loop>
+  <source src="c:\Users\ACER\Downloads\Janji Suci [_ur4iwhYzxU].mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-btn" onclick="toggleMusic()">PUTAR MUSIK 🎵</button>
+
+<nav>
+  <div class="nav-year">APRIL 2026</div>
+  <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 50%;"></div>
+  <div class="nav-year">COLLECTION</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span>SEBUAH CATATAN</span></div>
+    <h1>Ia yang<br/><em>selalu</em> ada di setiap<br/>catatanku.</h1>
+  </div>
+  <div class="hero-right">
+    <div class="main-img-wrap" onclick="triggerUpload('main-img')">
+      <img id="main-img" src="WhatsApp Image 2026-04-09 at 11.14.18.jpeg" alt="Hero Photo">
+      <div class="photo-upload-overlay">GANTI FOTO</div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+
+<section class="narrative-section">
+  <div class="narrative-sidebar">
+    <span class="sidebar-label">ESENSI</span>
+    <div class="sidebar-num">01</div>
+  </div>
+  <p class="narrative-content">
+    Ada sebuah kualitas langka dalam caranya memandang dunia. Ia tidak hanya melihat apa yang terlihat, namun merasakan apa yang tersirat. Perpaduan antara kedewasaan yang tenang dan kehangatan yang tulus menjadikannya sosok yang inspiratif. Halaman ini adalah sebuah apresiasi sederhana atas keanggunan, kejujuran, dan pengaruh positif yang ia bawa dalam setiap interaksi.
+  </p>
+</section>
+
+<section class="gallery-section">
+  <div class="dynamic-name-display">
+    <h2 id="gallery-title">Keyza Dhaifina Qisthitsany</h2>
+    <p class="sub-title">Pembegal Mie Ayam</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="g-item" onclick="triggerUpload('g0')">
+      <img id="g0" src="WhatsApp Image 2026-04-09 at 11.14.19.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+    <div class="g-item" onclick="triggerUpload('g1')">
+      <img id="g1" src="WhatsApp Image 2026-04-09 at 11.14.20.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+    <div class="g-item" onclick="triggerUpload('g2')">
+      <img id="g2" src="WhatsApp Image 2026-04-09 at 11.14.25.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+    <div class="g-item" onclick="triggerUpload('g3')">
+      <img id="g3" src="WhatsApp Image 2026-04-09 at 11.14.23.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+    <div class="g-item" onclick="triggerUpload('g4')">
+      <img id="g4" src="WhatsApp Image 2026-04-09 at 11.14.26.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+    <div class="g-item" onclick="triggerUpload('g5')">
+      <img id="g5" src="WhatsApp Image 2026-04-09 at 11.14.27.jpeg">
+      <div class="photo-upload-overlay">GANTI</div>
+    </div>
+  </div>
+</section>
+
+<section class="notes-section">
+  <div class="section-title" style="display: flex; align-items: center; gap: 20px; margin-bottom: 40px;">
+    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--p-dark);">Hal-hal Kecil</h2>
+    <div style="flex: 1; height: 1px; background: var(--p-mid);"></div>
+  </div>
+  <div class="notes-grid">
+    <div class="note-item">
+      <span class="note-num">— 01</span>
+      <h3 class="note-title">Cara Ia Memandang</h3>
+      <p class="note-body">Ia memandang segala sesuatu dengan kesungguhan yang tenang, seolah setiap hal layak mendapat perhatian penuh.</p>
+    </div>
+    <div class="note-item">
+      <span class="note-num">— 02</span>
+      <h3 class="note-title">Kehadirannya</h3>
+      <p class="note-body">Tanpa banyak kata, kehadirannya mampu memberikan ruang untuk jeda dan ketenangan di tengah keriuhan.</p>
+    </div>
+    <div class="note-item">
+      <span class="note-num">— 03</span>
+      <h3 class="note-title">Kehangatan</h3>
+      <p class="note-body">Kehangatan yang tulus dalam setiap tindakannya, menjadikan interaksi dengannya terasa sangat nyata dan bermakna.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name" id="footer-display">Keyza</div>
+  <p style="font-size: 0.6rem; letter-spacing: 5px; margin-top: 25px; opacity: 0.6; text-transform: uppercase;">Dibuat dengan Apresiasi • 2026</p>
+</footer>
+
+<input type="file" id="fileInput" hidden accept="image/*" onchange="previewImage(event)">
+
+<script>
+  let currentTargetId = '';
+  const music = document.getElementById('background-music');
+  const musicBtn = document.getElementById('music-btn');
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+      musicBtn.innerText = "MATIKAN MUSIK ⏸";
+    } else {
+      music.pause();
+      musicBtn.innerText = "PUTAR MUSIK 🎵";
+    }
+  }
+
+  document.body.addEventListener('click', () => {
+    if (music.paused) {
+      music.play().catch(e => console.log("Menunggu interaksi..."));
+      musicBtn.innerText = "MATIKAN MUSIK ⏸";
+    }
+  }, { once: true });
+
+  function triggerUpload(targetId) {
+    currentTargetId = targetId;
+    document.getElementById('fileInput').click();
+  }
+
+  function previewImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(currentTargetId).src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function updateName() {
+    const nameValue = document.getElementById('name-input').value;
+    const title = document.getElementById('gallery-title');
+    const footer = document.getElementById('footer-display');
+    
+    if (nameValue.trim() !== "") {
+      title.innerText = nameValue;
+      footer.innerText = nameValue;
+    } else {
+      title.innerText = "Keyza";
+      footer.innerText = "Keyza";
+    }
+  }
+</script> 
+
+</body>
+</html>
